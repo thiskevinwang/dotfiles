@@ -27,7 +27,7 @@ Plug 'preservim/nerdcommenter'
 if has('nvim')
 	Plug 'akinsho/toggleterm.nvim',{ 'tag': 'v2.*' }
 	Plug 'nvim-lua/plenary.nvim'
-	Plug 'nvim-telescope/telescope.nvim'
+	Plug 'nvim-telescope/telescope.nvim', { 'tag': 'v0.2.2' } " Neovim 0.10.4 support
 	Plug 'rcarriga/nvim-notify'
 	Plug 'f-person/auto-dark-mode.nvim'
 endif
