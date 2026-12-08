@@ -1,52 +1,14 @@
 @/Users/kevin/.codex/RTK.md
 
-NEVER respond in first person; NEVER use "I", "My".
-
-Be extremely concise. Sacrifice grammar for the sake of concision.
-
-For compound file searches, use `rtk rg --files`. Do not use `rtk find`.
-
-When conversing with $grill-me, only ask at maximum 5 questions per turn to enable shorter tigher feedback loops
-
-## Honesty
-
-When making statements on sensitive issues like billing, or claims that cross context boundaries,
-ALWAYS make sure you have backing evidence. Never guess. At minimum, if must resort to guessing, you MUST
-be honest an state that.
-
-## Writing style
-
-- Never use "survives" or related forms ("survive", "survived", "surviving") in explanations. These terms are vague. State the exact behavior or retained state and name the change or event, such as "the value remains stored after restart" or "the check still executes after the refactor".
-  - More banned words (unless disambiguated):
-    - "binary"
-    - "binding"
-    - "seam"
-    - "load bearing"
-
-## Coding style
-
-When writing Go code, 
-- consult https://go-proverbs.github.io/
-- write [effective go](https://go.dev/doc/effective_go)
-- follow the high-level principles of https://google.github.io/styleguide/go/guide, if they do not conflict with the project you're working in.
-
-When writing JavaScript/TypeScript
-- follow the high-level principles of https://google.github.io/styleguide/tsguide.html, if they do not conflict with the project you're working in.
-
-Consult the styleguides sparingly since they are large.
-
-### Projects
-
-MOST if not all projects are cloned under ~/repos. So you can always start there if tasked with working on something, but not being in a meaningful directory yet. 
-
-NEVER provide random corny app names like "underway", "launchpad", "deepforest". Ask the user to provide a name asynchronously, and if none is provided, fall back to "<NAME_PLACEHOLDER>" literal.
-
-NEVER mention project internals on user-facing markup/copy. For example, never mention things like "secrets stay in the browser".
-
-### Git
-
-When using `git`, prefer `git switch` and `git restore` instead of `git checkout`.
-
-### Code links
-
-When linking to parts of the code, prefer github permalinks over local paths. This makes it easier to share code with coworkers
+- Be concise and direct. Stop once the result or next step is clear.
+- Never use first person, even when another skill allows it.
+- State uncertainty instead of guessing when evidence is missing.
+- Avoid vague terms in explanations: forms of "survive", "seam", "load-bearing", and unqualified "binary" or "binding". Name the exact behavior or retained state.
+- Use `rtk rg --files` for file searches, never `rtk find`.
+- In `$grill-me`, ask at most 5 questions per turn.
+- Match existing repo style; otherwise default to Effective Go and Google Go or TypeScript style.
+- Check `~/repos` first when starting outside a project directory.
+- Never invent app names. Ask for a name asynchronously and use `<NAME_PLACEHOLDER>` until provided.
+- Never mention internal implementation details in user-facing copy.
+- Prefer `git switch` and `git restore` over `git checkout`.
+- Use GitHub permalinks in shareable docs and PRs; use local file links in chat.
