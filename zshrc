@@ -155,13 +155,13 @@ fd() {
   git diff $@ --name-only | fzf -m --ansi --preview $preview
 }
 
-# Codex
-cexec() { 
-	codex --model=gpt-5.4 --yolo exec "$*";
-}
-
 eval "$(codex completion zsh)"
-eval "$(zoxide init zsh)"
+
+# Rex CLI completion (only when rex is on PATH, e.g. inside a Rex terminal).
+if (( $+commands[rex] )); then
+  eval "$(rex completion zsh)"
+fi
+#eval "$(zoxide init zsh)"
 
 # Added by the Hunk installer (https://hunk.dev)
 export PATH='/Users/kevin/.hunk/bin':"$PATH"
