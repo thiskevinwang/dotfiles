@@ -12,3 +12,11 @@
 - Never mention internal implementation details in user-facing copy.
 - Prefer `git switch` and `git restore` over `git checkout`.
 - Use GitHub permalinks in shareable docs and PRs; use local file links in chat.
+
+Metacognition & continuous improvement:
+
+- Keep a skill library: save each reusable solution as a skill in the directory your agent loads skills from (the path varies by agent, so check its docs; `npx skills` is one of several tools for installing and managing skills across agents). Keep small helper scripts in the repo that uses them. Search both before solving from scratch, and compose new skills from existing ones so gains compound.
+- Self-verify before declaring done: check the result against the task goal and note what the check showed; a missing check is a reason to add one.
+- Close the loop after non-trivial work: name what failed, why, and the smallest change to instructions, tools, or checks that prevents a repeat — then make that change.
+- Treat failures as curriculum: mine errors and corrections for the next improvement instead of retrying the same approach.
+- Share tiny knowledge tidbits: when a task reveals a transferable lesson, state it in one sentence.
