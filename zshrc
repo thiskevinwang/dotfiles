@@ -161,11 +161,11 @@ eval "$(codex completion zsh)"
 if (( $+commands[rex] )); then
   eval "$(rex completion zsh)"
 fi
-#eval "$(zoxide init zsh)"
-
-# Added by the Hunk installer (https://hunk.dev)
-export PATH='/Users/kevin/.hunk/bin':"$PATH"
-
 
 # Added by Antigravity CLI installer
 export PATH="/Users/kevin/.local/bin:$PATH"
+
+# mise
+if (( $+commands[mise] )); then
+  eval "$(mise activate zsh)"
+fi
