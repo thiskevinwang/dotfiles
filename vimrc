@@ -178,6 +178,7 @@ endif
 
 " Ctrl+d forward-delete in INSERT mode
 inoremap <C-d> <Del>
+inoremap <M-BS> <C-w>
 
 inoremap <C-b> <Left>
 inoremap <C-f> <Right>

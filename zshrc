@@ -27,8 +27,20 @@ plugins=(
 # Do not load zsh-completions as standard plugin
 # https://github.com/zsh-users/zsh-completions?tab=readme-ov-file#oh-my-zsh
 fpath+=${ZSH_CUSTOM:-${ZSH:-~/.oh-my-zsh}/custom}/plugins/zsh-completions/src
+fpath+=("$HOME/.local/share/zsh/site-functions")
 
 alias dm="dark-mode"
+
+function g: {
+  if (( $# == 0 )); then
+    print -u2 'Usage: g: search phrase'
+    return 2
+  fi
+
+  local query
+  query=$(printf '%s' "$*" | jq -sRr @uri) || return
+  open -a "Google Chrome" "https://www.google.com/search?q=$query"
+}
 
 # Fix this error:
 # complete:13: command not found: compdef
@@ -168,4 +180,5 @@ export PATH="/Users/kevin/.local/bin:$PATH"
 # mise
 if (( $+commands[mise] )); then
   eval "$(mise activate zsh)"
+  eval "$(mise completion zsh)"
 fi

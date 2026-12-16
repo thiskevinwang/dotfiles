@@ -79,7 +79,7 @@ UNAME=$(uname | tr '[:upper:]' '[:lower:]')
 for path in $SCRIPT_DIR/*; do
   name=$(basename $path)
   case $name in
-    *.md|*.sh|nushell|zed) continue;;
+    *.md|*.sh|nushell|zed|nvim) continue;;
   esac
 
   # If there exists a platform-specific version, then use that
@@ -157,15 +157,8 @@ popd >/dev/null
 echo ""
 
 # setup nvim config
-# https://vi.stackexchange.com/questions/12794/how-to-share-config-between-vim-and-neovim?newreg=0068816df38e445baf18490a2a09fc4c
 echo "🆕 Neovim"
-mkdir -p ~/.config/nvim
-touch ~/.config/nvim/init.vim
-cat > ~/.config/nvim/init.vim <<EOL
-set runtimepath^=~/.vim runtimepath+=~/.vim/after
-let &packpath=&runtimepath
-source ~/.vimrc
-EOL
+ln -sfn "$SCRIPT_DIR/nvim" "$HOME/.config/nvim"
 echo ""
 
 ##################
